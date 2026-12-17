@@ -90,12 +90,56 @@ button {
   font-size: 12px;
 }
 .cv-terminal-link {
-  color: #777;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 52px;
+  padding: 10px 14px;
+  border: 1px solid #252525;
+  border-radius: 8px;
+  background: #202020;
+  color: #fff;
+  box-shadow: 0 2px 5px #00000012;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 .cv-terminal-link:hover {
-  color: #222;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+  background: #303030;
+  border-color: #d77757;
+}
+.cv-terminal-link:focus-visible {
+  outline: 2px solid #b65335;
+  outline-offset: 4px;
+}
+.cv-terminal-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 31px;
+  height: 31px;
+  border-radius: 5px;
+  background: #d77757;
+  color: #171717;
+}
+.cv-terminal-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.cv-terminal-title {
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.3;
+}
+.cv-terminal-description {
+  font-size: 11px;
+  line-height: 1.4;
+  color: #d3d3d3;
+}
+.cv-terminal-arrow {
+  margin-left: 9px;
+  flex-shrink: 0;
+  color: #e9a38d;
 }
 .cv-controls {
   display: flex;
@@ -306,6 +350,21 @@ button {
   }
 }
 
+@media (max-width: 480px) {
+  .cv-toolbar {
+    flex-wrap: wrap;
+    gap: 14px;
+  }
+  .cv-terminal-link {
+    width: 100%;
+  }
+  .cv-terminal-arrow {
+    margin-left: auto;
+  }
+  .cv-controls {
+    margin-left: auto;
+  }
+}
 @media print {
   @page {
     size: A4;

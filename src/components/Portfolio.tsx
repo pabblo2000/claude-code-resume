@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowUpRight, Terminal } from "lucide-react";
 import { useLanguage } from "./LanguageProvider";
 import { contact, pdfUrl } from "@/lib/portfolio";
 
@@ -14,7 +15,16 @@ export function Portfolio() {
       </a>
       <div className="cv-toolbar">
         <Link className="cv-terminal-link" href={`/terminal?lang=${lang}`}>
-          {t.terminal} ↗
+          <span className="cv-terminal-icon" aria-hidden="true">
+            <Terminal size={18} strokeWidth={2} />
+          </span>
+          <span className="cv-terminal-copy">
+            <span className="cv-terminal-title">{t.terminal}</span>
+            <span className="cv-terminal-description">
+              {lang === "es" ? "Explora mi CV con IA" : "Explore my CV with AI"}
+            </span>
+          </span>
+          <ArrowUpRight className="cv-terminal-arrow" size={17} aria-hidden="true" />
         </Link>
         <div className="cv-controls">
           <div className="cv-language" aria-label="Language">
