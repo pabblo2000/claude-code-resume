@@ -9,10 +9,10 @@ CV/
 ├── docs/
 │   ├── CV-ES.tex
 │   ├── CV-EN.tex
-│   └── archive/                 Revisión descartada: 2 LaTeX y 2 PDF
+│   └── archive/                 Revisiones anteriores y copia previa al cambio de enfoque
 ├── public/
 │   ├── icon.svg
-│   └── cv/                      Los 2 PDF originales descargables
+│   └── cv/                      Los 2 PDF vigentes descargables
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx
@@ -49,9 +49,9 @@ CV/
 
 ### `docs`: documentos, no código de la web
 
-`CV-ES.tex` y `CV-EN.tex` son tus LaTeX originales, con nombres más cortos. Su contenido no ha cambiado. `archive/` conserva únicamente la revisión que descartaste. Ya no hay tres copias de los mismos originales ni carpetas `src` y `pdf` dentro de documentos.
+`CV-ES.tex` y `CV-EN.tex` son los LaTeX vigentes. La revisión actual destaca las responsabilidades y la aportación al negocio. `archive/` conserva la revisión descartada; `archive/before-business-focus/` conserva los dos LaTeX y PDF anteriores al cambio de enfoque.
 
-Los PDF vigentes están en `public/cv`, que permite descargarlos desde la web. Los dos siguen siendo exactamente los originales. Los documentos originales y la revisión anterior también se pueden recuperar del historial de Git.
+Los PDF vigentes están en `public/cv`, que permite descargarlos desde la web. Se regeneran a partir de los LaTeX vigentes. Las versiones anteriores también se pueden recuperar del historial de Git.
 
 ### `public`: archivos que se entregan directamente al navegador
 
@@ -88,7 +88,7 @@ Un componente es una función de React que construye una parte de la pantalla. N
 
 `resumes.json` contiene el CV en dos bloques, `es` y `en`: perfil, experiencia, competencias, proyectos, formación, certificaciones e idiomas. La portada y la terminal leen este mismo archivo. Si cambias un puesto aquí, cambia en ambas vistas de la web.
 
-Este archivo conserva el contenido de los CV originales, no la revisión descartada. Los proyectos de YouTube y vino tienen enlaces directos; el de interpolación aún enlaza al perfil de GitHub.
+Este archivo contiene el CV vigente en ambos idiomas, con el mismo enfoque que los documentos descargables. Los proyectos de YouTube y vino tienen enlaces directos; el de interpolación aún enlaza al perfil de GitHub.
 
 ### `src/lib`: funciones y textos compartidos
 
@@ -114,7 +114,7 @@ flowchart TD
     Compartido --> Terminal[Terminal: página /terminal]
     Comandos[commands.ts] --> Terminal
     Historial[useCommandHistory] --> Terminal
-    PDF[public/cv: PDF originales] --> Descarga[Descarga desde ambas vistas]
+    PDF[public/cv: PDF vigentes] --> Descarga[Descarga desde ambas vistas]
     Terminal -->|Pregunta libre| API[POST /api/chat]
     Prompt[system-prompt.ts + CV] --> API
     API -->|Solo si hay clave| Gemini[API externa de Gemini]
